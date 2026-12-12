@@ -1,0 +1,86 @@
+/* =========================================================
+   Yönetim paneli stili. site.css'teki renk değişkenlerini kullanır.
+   ========================================================= */
+.admin-duzen { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.admin-menu { background: var(--arka-koyu); border-right: 1px solid var(--kenar); padding: 1.4rem 1rem; }
+.admin-menu .logo { margin-bottom: 1.6rem; }
+.admin-menu nav { display: flex; flex-direction: column; gap: .2rem; }
+.admin-menu nav a { color: var(--soluk); padding: .55rem .7rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+.admin-menu nav a:hover { background: var(--kart); color: var(--yazi); text-decoration: none; }
+.sayac { background: var(--hata); color: #fff; font-size: .72rem; padding: .05rem .45rem; border-radius: 999px; }
+
+.admin-icerik { padding: 1.6rem 2rem; }
+.admin-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; gap: 1rem; flex-wrap: wrap; }
+.admin-ust h1 { font-size: 1.6rem; margin: 0; }
+.admin-ust > div { display: flex; align-items: center; gap: 1rem; }
+.soluk { color: var(--soluk); }
+.buton-kucuk { padding: .35rem .8rem; font-size: .85rem; }
+.buton-tehlike { background: transparent; color: var(--hata); border: 1px solid var(--hata); }
+
+/* Liste + form yan yana */
+.admin-izgara { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.4rem; align-items: start; }
+.tablo-kap { overflow-x: auto; }
+.tablo { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tablo th, .tablo td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--kenar); vertical-align: top; }
+.tablo th { color: var(--soluk); font-weight: 500; font-family: var(--mono); font-size: .78rem; }
+.tablo td.islemler { white-space: nowrap; }
+.tablo td.islemler a { margin-right: .6rem; }
+.tablo a.sil { color: var(--hata); }
+.durum { font-family: var(--mono); font-size: .72rem; padding: .1rem .5rem; border-radius: 999px; }
+.durum-aktif { background: rgba(52, 211, 153, .12); color: var(--basari); }
+.durum-pasif { background: rgba(248, 113, 113, .12); color: var(--hata); }
+
+.admin .kart:hover { transform: none; }
+.admin-form { display: flex; flex-direction: column; gap: .35rem; }
+.admin-form h2 { font-size: 1.15rem; margin-bottom: .4rem; }
+.admin-form label { font-size: .82rem; color: var(--soluk); margin-top: .45rem; }
+.admin-form input:not([type=checkbox]):not(.buton), .admin-form textarea, .admin-form select {
+    width: 100%; background: var(--arka); color: var(--yazi);
+    border: 1px solid var(--kenar); border-radius: 8px; padding: .6rem .7rem; font: inherit;
+}
+.admin-form input:focus, .admin-form textarea:focus, .admin-form select:focus { outline: none; border-color: var(--vurgu); }
+.admin-form .onay { display: flex; align-items: center; gap: .5rem; margin-top: .7rem; color: var(--yazi); }
+.form-butonlar { display: flex; gap: .7rem; margin-top: 1rem; }
+.iki-sutun { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8rem; }
+
+/* Panel özet kartları */
+.ozet-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+.ozet { color: var(--soluk); text-decoration: none !important; }
+.ozet span { display: block; font-size: 2.2rem; font-weight: 700; color: var(--vurgu); font-family: var(--mono); }
+
+/* Mesajlar */
+.mesaj-listesi { display: flex; flex-direction: column; gap: 1rem; }
+.mesaj-kart.okunmadi { border-left: 4px solid var(--vurgu); }
+.mesaj-ust { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
+.mesaj-metin { white-space: pre-wrap; margin: .6rem 0; }
+
+/* Giriş */
+.giris-sayfasi { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.giris-kart { width: min(380px, 100%); display: flex; flex-direction: column; gap: .4rem; }
+.giris-kart:hover { transform: none; }
+.giris-kart label { font-size: .85rem; color: var(--soluk); margin-top: .5rem; }
+.giris-kart input:not(.buton) { width: 100%; background: var(--arka); color: var(--yazi); border: 1px solid var(--kenar); border-radius: 8px; padding: .7rem .8rem; font: inherit; }
+.giris-kart .buton { margin: 1rem 0 .6rem; }
+
+@media (max-width: 900px) {
+    .admin-duzen, .admin-izgara { grid-template-columns: 1fr; }
+    .admin-menu nav { flex-direction: row; flex-wrap: wrap; }
+    .admin-icerik { padding: 1rem; }
+}
+
+/* Yetenek/deneyim metin kutuları ve model sayfası */
+.mono { font-family: var(--mono); }
+.admin-form textarea.mono { font-size: .82rem; line-height: 1.5; }
+.admin-form code { font-family: var(--mono); color: var(--vurgu); }
+.filtre-satiri { display: flex; align-items: center; gap: .6rem; margin-bottom: .8rem; }
+.filtre-satiri select { background: var(--arka); color: var(--yazi); border: 1px solid var(--kenar); border-radius: 8px; padding: .4rem .6rem; font: inherit; }
+.kucuk-gorsel { width: 56px; height: 40px; object-fit: cover; border-radius: 6px; display: block; }
+.mevcut-gorsel { display: flex; align-items: center; gap: 1rem; margin-top: .5rem; }
+.mevcut-gorsel img { width: 120px; height: 80px; object-fit: cover; border-radius: 8px; }
+.admin-form input[type=file] { color: var(--soluk); }
+.model-ust { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.model-ust p { margin: 0 0 .2rem; font-size: .82rem; }
+.model-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1rem; }
+.model-tablo h3 { font-size: 1rem; margin-bottom: .6rem; }
+.model-tablo .tablo td { padding: .35rem .4rem; font-size: .85rem; }
+.model-tablo td.anahtar { font-family: var(--mono); color: var(--vurgu); width: 2.5rem; font-weight: 600; }

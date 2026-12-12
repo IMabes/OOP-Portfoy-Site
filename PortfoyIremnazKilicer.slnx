@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="PortfoyIremnazKilicer.UI/PortfoyIremnazKilicer.UI.csproj" Id="8b3c2e1a-4f5d-4c6b-9a7e-1d2f3a4b5c6d" />
+  <Project Path="PortfoyIremnazKilicer.Core/PortfoyIremnazKilicer.Core.csproj" />
+  <Project Path="PortfoyIremnazKilicer.Entity/PortfoyIremnazKilicer.Entity.csproj" />
+  <Project Path="PortfoyIremnazKilicer.DTO/PortfoyIremnazKilicer.DTO.csproj" />
+  <Project Path="PortfoyIremnazKilicer.DataProvider/PortfoyIremnazKilicer.DataProvider.csproj" />
+  <Project Path="PortfoyIremnazKilicer.Business/PortfoyIremnazKilicer.Business.csproj" />
+</Solution>

@@ -1,0 +1,9 @@
+# Visual Studio geçici dosyaları
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.mdf
+*.ldf

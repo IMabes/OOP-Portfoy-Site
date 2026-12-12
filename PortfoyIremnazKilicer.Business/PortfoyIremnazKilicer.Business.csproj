@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Business (İş) katmanı: Uygulamanın KURALLARI burada.
+      - Validation (FluentValidation): Veri geçerli mi?
+      - İş kuralları: "İçinde proje olan kategori silinemez" gibi.
+      - Hata yönetimi (try-catch-finally): Hata UI'a sarı ekran olarak gitmez,
+        IslemSonucu nesnesiyle anlaşılır bir mesaja dönüşür.
+      - Entity <-> DTO dönüşümü.
+    UI sadece bu katmanı (ve DTO/Core'u) tanır; Data katmanını ve EF'i hiç görmez.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>PortfoyIremnazKilicer.Business</RootNamespace>
+    <AssemblyName>PortfoyIremnazKilicer.Business</AssemblyName>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- FluentValidation 11: .NET Framework 4.8'i destekleyen son ana sürüm. -->
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PortfoyIremnazKilicer.Core\PortfoyIremnazKilicer.Core.csproj" />
+    <ProjectReference Include="..\PortfoyIremnazKilicer.Entity\PortfoyIremnazKilicer.Entity.csproj" />
+    <ProjectReference Include="..\PortfoyIremnazKilicer.DTO\PortfoyIremnazKilicer.DTO.csproj" />
+    <ProjectReference Include="..\PortfoyIremnazKilicer.DataProvider\PortfoyIremnazKilicer.DataProvider.csproj" />
+  </ItemGroup>
+
+</Project>

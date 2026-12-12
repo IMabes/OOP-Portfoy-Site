@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    DataProvider (Veri Erişim) katmanı: Veritabanıyla konuşan TEK katman.
+    İçinde aynı sözleşmenin (IProjeDal) İKİ farklı teknolojiyle yazılmış hali var:
+      Concrete\EntityFramework  -> Entity Framework 6 (ORM)
+      Concrete\AdoNet           -> Saf ADO.NET (SqlConnection / SqlCommand)
+    Business katmanı sadece Abstract\ klasöründeki interface'leri tanır.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>PortfoyIremnazKilicer.DataProvider</RootNamespace>
+    <AssemblyName>PortfoyIremnazKilicer.DataProvider</AssemblyName>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.5.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PortfoyIremnazKilicer.Core\PortfoyIremnazKilicer.Core.csproj" />
+    <ProjectReference Include="..\PortfoyIremnazKilicer.Entity\PortfoyIremnazKilicer.Entity.csproj" />
+    <ProjectReference Include="..\PortfoyIremnazKilicer.DTO\PortfoyIremnazKilicer.DTO.csproj" />
+  </ItemGroup>
+
+</Project>

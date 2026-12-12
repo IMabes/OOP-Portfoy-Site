@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Core katmanı: Projenin "ortak kodları".
+    Hiçbir teknolojiye (Entity Framework, ASP.NET, SQL) bağımlı DEĞİLDİR.
+    Bu yüzden hiçbir NuGet paketi ve hiçbir proje referansı yoktur.
+    Diğer tüm katmanlar bu projeyi referans alır; bu proje kimseyi referans almaz.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>PortfoyIremnazKilicer.Core</RootNamespace>
+    <AssemblyName>PortfoyIremnazKilicer.Core</AssemblyName>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+
+</Project>

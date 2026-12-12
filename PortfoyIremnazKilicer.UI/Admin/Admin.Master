@@ -1,0 +1,58 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="PortfoyIremnazKilicer.UI.Admin.AdminMaster" %>
+<%-- Yönetim panelinin ortak iskeleti: Sol menü, üst bilgi ve ortak mesaj kutusu. --%>
+<!DOCTYPE html>
+<html lang="tr">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" runat="server" />
+    <link href="~/Content/admin.css" rel="stylesheet" runat="server" />
+</head>
+<body class="admin">
+    <form id="form1" runat="server">
+        <div class="admin-duzen">
+            <aside class="admin-menu">
+                <a class="logo" href="Default.aspx"><span class="logo-isaret">&gt;_</span> Yönetim</a>
+                <nav>
+                    <a href="Default.aspx">Panel</a>
+                    <a href="Hakkimda.aspx">Hakkımda</a>
+                    <a href="Projeler.aspx">Projeler</a>
+                    <a href="Kategoriler.aspx">Kategoriler</a>
+                    <a href="Galeri.aspx">Galeri</a>
+                    <a href="Mesajlar.aspx">Mesajlar
+                        <asp:Label ID="lblOkunmamis" runat="server" CssClass="sayac" />
+                    </a>
+                    <a href="VeritabaniModeli.aspx">Veritabanı Modeli</a>
+                    <a href="SifreDegistir.aspx">Şifre Değiştir</a>
+                    <a href="../Default.aspx" target="_blank">Siteyi Gör &#8599;</a>
+                </nav>
+            </aside>
+
+            <div class="admin-icerik">
+                <div class="admin-ust">
+                    <h1><%: Page.Title %></h1>
+                    <div>
+                        <span class="soluk">Giriş: <asp:Literal ID="ltlKullanici" runat="server" Mode="Encode" /></span>
+                        <asp:LinkButton ID="lnkCikis" runat="server" CssClass="buton buton-cizgi buton-kucuk" OnClick="lnkCikis_Click" CausesValidation="false">Çıkış</asp:LinkButton>
+                    </div>
+                </div>
+
+                <%-- Tüm sayfaların işlem sonuçları (başarı / hata / validation listesi) burada gösterilir. --%>
+                <asp:Panel ID="pnlMesaj" runat="server" Visible="false">
+                    <strong><asp:Literal ID="ltlMesaj" runat="server" Mode="Encode" /></strong>
+                    <asp:Repeater ID="rptHatalar" runat="server">
+                        <HeaderTemplate><ul></HeaderTemplate>
+                        <ItemTemplate><li><%#: Container.DataItem %></li></ItemTemplate>
+                        <FooterTemplate></ul></FooterTemplate>
+                    </asp:Repeater>
+                </asp:Panel>
+
+                <asp:ContentPlaceHolder ID="AdminContent" runat="server" />
+            </div>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="PortfoyIremnazKilicer.UI.SiteMaster" %>
+<%--
+    Master Page: Tüm sayfalarda ortak olan iskelet (üst menü, alt bilgi, CSS/JS).
+    Sayfalar sadece ContentPlaceHolder'ın içini doldurur; tekrar eden HTML tek yerde kalır.
+--%>
+<!DOCTYPE html>
+<html lang="tr">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="İremnaz Kılıçer - Siber güvenlik, IoT ve yazılım projeleri portfolyosu" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" runat="server" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <header class="ust-menu">
+            <div class="kapsayici ust-menu-ic">
+                <a class="logo" href="#ana-sayfa">
+                    <span class="logo-isaret">&gt;_</span>
+                    <asp:Literal ID="ltlLogoAd" runat="server" Mode="Encode" />
+                </a>
+                <button type="button" class="menu-dugme" id="menuDugme" aria-label="Menüyü aç">&#9776;</button>
+                <nav class="menu" id="menu">
+                    <a href="#hakkimda">Hakkımda</a>
+                    <a href="#yetenekler">Yetenekler</a>
+                    <a href="#projeler">Projeler</a>
+                    <a href="#deneyim">Deneyim</a>
+                    <a href="#galeri">Galeri</a>
+                    <a href="#iletisim" class="menu-vurgu">Bana Yaz</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <footer class="alt-bilgi">
+            <div class="kapsayici alt-bilgi-ic">
+                <p>&copy; <asp:Literal ID="ltlYil" runat="server" /> <asp:Literal ID="ltlAltAd" runat="server" Mode="Encode" /></p>
+                <div class="sosyal">
+                    <asp:HyperLink ID="hlGithub" runat="server" Target="_blank" rel="noopener noreferrer">GitHub</asp:HyperLink>
+                    <asp:HyperLink ID="hlLinkedin" runat="server" Target="_blank" rel="noopener noreferrer">LinkedIn</asp:HyperLink>
+                    <asp:HyperLink ID="hlInstagram" runat="server" Target="_blank" rel="noopener noreferrer">Instagram</asp:HyperLink>
+                    <asp:HyperLink ID="hlTryHackMe" runat="server" Target="_blank" rel="noopener noreferrer">TryHackMe</asp:HyperLink>
+                </div>
+            </div>
+        </footer>
+    </form>
+
+    <script src="<%: ResolveUrl("~/Scripts/site.js") %>"></script>
+</body>
+</html>

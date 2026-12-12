@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    DTO (Data Transfer Object) katmanı: Katmanlar arasında veri TAŞIYAN sade sınıflar.
+    Hiçbir projeye referans vermez; Entity'yi bile tanımaz.
+    Neden? UI (aspx sayfaları) veritabanı sınıflarını (Entity) hiç görmesin.
+    Entity'yi Data/Business katmanı DTO'ya çevirir, UI sadece DTO ile çalışır.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>PortfoyIremnazKilicer.DTO</RootNamespace>
+    <AssemblyName>PortfoyIremnazKilicer.DTO</AssemblyName>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+
+</Project>

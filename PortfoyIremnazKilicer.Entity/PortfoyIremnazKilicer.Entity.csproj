@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Entity katmanı: Veritabanındaki her tabloya karşılık gelen sınıflar (POCO).
+    Sadece Core'u referans alır (BaseEntity için).
+    Entity Framework'e bile bağımlı DEĞİLDİR: Kolon uzunlukları, zorunlu alanlar gibi
+    veritabanı ayarları Data katmanında (Fluent API) yapılır. Böylece bu sınıflar
+    "saf" kalır ve teknoloji değişse de aynen kullanılabilir.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>PortfoyIremnazKilicer.Entity</RootNamespace>
+    <AssemblyName>PortfoyIremnazKilicer.Entity</AssemblyName>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PortfoyIremnazKilicer.Core\PortfoyIremnazKilicer.Core.csproj" />
+  </ItemGroup>
+
+</Project>
