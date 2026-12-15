@@ -6,8 +6,8 @@ using System.Text;
 using System.Xml;
 using PortfoyIremnazKilicer.Core.Abstract;
 using PortfoyIremnazKilicer.DataProvider.Abstract;
-using PortfoyIremnazKilicer.DataProvider.Context;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.DataProvider.Concrete.Context;
+using PortfoyIremnazKilicer.DTO.Concrete;
 
 namespace PortfoyIremnazKilicer.DataProvider.Concrete.EntityFramework
 {

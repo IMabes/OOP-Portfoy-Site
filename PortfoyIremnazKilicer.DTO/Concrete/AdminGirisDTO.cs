@@ -1,4 +1,4 @@
-namespace PortfoyIremnazKilicer.DTO
+namespace PortfoyIremnazKilicer.DTO.Concrete
 {
     /// <summary>
     /// Giriş formundan gelen bilgiler.

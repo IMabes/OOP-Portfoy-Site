@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace PortfoyIremnazKilicer.DTO
+namespace PortfoyIremnazKilicer.DTO.Concrete
 {
     /// <summary>
     /// Yönetim panelindeki "Veritabanı Modeli" sayfası için: Bir tablonun adı, kayıt sayısı ve kolonları.

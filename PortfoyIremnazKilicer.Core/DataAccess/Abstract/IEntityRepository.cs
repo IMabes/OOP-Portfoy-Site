@@ -2,19 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 
-namespace PortfoyIremnazKilicer.Core.Abstract
+using PortfoyIremnazKilicer.Core.Entities;
+
+namespace PortfoyIremnazKilicer.Core.DataAccess.Abstract
 {
     /// <summary>
     /// Repository Design Pattern'in GENEL sözleşmesi (interface).
     /// Tüm tabloların ortak CRUD işlemlerini tanımlar: NE yapılacağını söyler, NASIL yapılacağını söylemez.
-    /// "Nasıl" kısmını DataProvider katmanındaki sınıflar yazar (EF ile EfProjeDal, ADO.NET ile AdoNetProjeDal).
+    /// "Nasıl" kısmını DataProvider katmanındaki sınıflar yazar (Entity Framework ile: EfRepositoryBase ve EfProjeDal).
     ///
     /// where T : class, IEntity  -> T sadece bir tablo sınıfı olabilir.
     /// : IDisposable             -> Dal nesneleri using bloğuyla kapatılabilir (Dispose Design Pattern).
     ///
     /// Bu interface hiçbir teknolojiye (EF, SQL) bağlı DEĞİLDİR: Core projesinin hiçbir paket referansı yoktur.
     /// </summary>
-    public interface IRepository<T> : IDisposable where T : class, IEntity
+    public interface IEntityRepository<T> : IDisposable where T : class, IEntity
     {
         // filtre verilmezse (null) tüm kayıtlar, verilirse şarta uyanlar gelir.  Örn: GetAll(p => p.AktifMi)
         List<T> GetAll(Expression<Func<T, bool>> filtre = null);

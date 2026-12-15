@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using PortfoyIremnazKilicer.Core.Abstract;
+using PortfoyIremnazKilicer.Core.Entities;
 
 namespace PortfoyIremnazKilicer.Entity.Concrete
 {

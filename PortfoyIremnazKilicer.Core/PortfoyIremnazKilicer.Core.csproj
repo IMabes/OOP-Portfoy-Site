@@ -1,10 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Core katmanı: Projenin "ortak kodları".
-    Hiçbir teknolojiye (Entity Framework, ASP.NET, SQL) bağımlı DEĞİLDİR.
-    Bu yüzden hiçbir NuGet paketi ve hiçbir proje referansı yoktur.
-    Diğer tüm katmanlar bu projeyi referans alır; bu proje kimseyi referans almaz.
+    Core katmanı: Projenin "ortak kodları" (hocanın örneğindeki Core ile aynı düzen).
+      Entities\                               -> IEntity, BaseEntity (tüm tabloların ortak tabanı)
+      DataAccess\Abstract\                    -> IEntityRepository<T> (CRUD sözleşmesi)
+      DataAccess\Concrete\EntityFramework\    -> EfRepositoryBase<T, TContext> (CRUD'un EF ile ortak gövdesi)
+      Abstract\                               -> DisposableBase (Dispose Design Pattern)
+      Concrete\                               -> IslemSonucu, Mesajlar, SifreHasher
+    Hiçbir projeye referans vermez; projeye özel hiçbir sınıfı (Proje, PortfoyContext) tanımaz.
+    Generic repository Entity Framework kullandığı için tek paketi EntityFramework'tür.
   -->
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
@@ -12,5 +16,9 @@
     <AssemblyName>PortfoyIremnazKilicer.Core</AssemblyName>
     <LangVersion>7.3</LangVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.5.1" />
+  </ItemGroup>
 
 </Project>

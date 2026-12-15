@@ -1,4 +1,4 @@
-namespace PortfoyIremnazKilicer.Core.Abstract
+namespace PortfoyIremnazKilicer.Core.Entities
 {
     /// <summary>
     /// Veritabanındaki her tabloyu temsil eden sınıfın uyması gereken sözleşme.

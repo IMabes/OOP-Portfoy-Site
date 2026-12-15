@@ -1,17 +1,19 @@
 using System.Collections.Generic;
 using System.Linq;
+using PortfoyIremnazKilicer.Core.DataAccess.Concrete.EntityFramework;
 using PortfoyIremnazKilicer.DataProvider.Abstract;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.DataProvider.Concrete.Context;
+using PortfoyIremnazKilicer.DTO.Concrete;
 using PortfoyIremnazKilicer.Entity.Concrete;
 
 namespace PortfoyIremnazKilicer.DataProvider.Concrete.EntityFramework
 {
     /// <summary>
     /// IProjeDal'ın Entity Framework ile yazılmış hali (derste: EfProductDal / ProductDal).
-    ///   : EfEntityRepositoryBase&lt;Proje&gt;  -> GetAll, Add, Update, Delete... hazır gelir (KALITIM)
+    ///   : EfRepositoryBase&lt;Proje, PortfoyContext&gt;  -> GetAll, Add, Update, Delete... Core'dan hazır gelir (KALITIM)
     ///   , IProjeDal                          -> Projeye özel metotları yazmayı ZORUNLU kılar (IMPLEMENT)
     /// </summary>
-    public class EfProjeDal : EfEntityRepositoryBase<Proje>, IProjeDal
+    public class EfProjeDal : EfRepositoryBase<Proje, PortfoyContext>, IProjeDal
     {
         public List<Proje> GetAllByKategoriId(int kategoriId)
         {

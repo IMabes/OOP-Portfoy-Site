@@ -4,7 +4,7 @@ using System.Data.Entity;
 using PortfoyIremnazKilicer.Core.Concrete;
 using PortfoyIremnazKilicer.Entity.Concrete;
 
-namespace PortfoyIremnazKilicer.DataProvider.Context
+namespace PortfoyIremnazKilicer.DataProvider.Concrete.Context
 {
     /// <summary>
     /// Veritabanı başlatıcı (MIGRATION YERİNE).

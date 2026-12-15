@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
+using PortfoyIremnazKilicer.Core.DataAccess.Concrete.EntityFramework;
 using PortfoyIremnazKilicer.DataProvider.Abstract;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.DataProvider.Concrete.Context;
+using PortfoyIremnazKilicer.DTO.Concrete;
 using PortfoyIremnazKilicer.Entity.Concrete;
 
 namespace PortfoyIremnazKilicer.DataProvider.Concrete.EntityFramework
 {
-    public class EfKategoriDal : EfEntityRepositoryBase<Kategori>, IKategoriDal
+    public class EfKategoriDal : EfRepositoryBase<Kategori, PortfoyContext>, IKategoriDal
     {
         public List<KategoriDTO> GetKategorilerProjeSayisiyla(bool sadeceAktifler)
         {

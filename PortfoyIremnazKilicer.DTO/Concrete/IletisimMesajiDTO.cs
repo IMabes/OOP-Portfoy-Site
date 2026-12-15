@@ -1,6 +1,6 @@
 using System;
 
-namespace PortfoyIremnazKilicer.DTO
+namespace PortfoyIremnazKilicer.DTO.Concrete
 {
     /// <summary>
     /// "Bana Yaz" formundan gelen mesaj.

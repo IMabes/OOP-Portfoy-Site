@@ -3,7 +3,7 @@ using System.Globalization;
 using PortfoyIremnazKilicer.Business.Abstract;
 using PortfoyIremnazKilicer.Business.Concrete;
 using PortfoyIremnazKilicer.Core.Concrete;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.DTO.Concrete;
 
 namespace PortfoyIremnazKilicer.UI.Admin
 {

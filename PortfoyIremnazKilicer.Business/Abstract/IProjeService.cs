@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using PortfoyIremnazKilicer.Core.Concrete;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.DTO.Concrete;
 
 namespace PortfoyIremnazKilicer.Business.Abstract
 {

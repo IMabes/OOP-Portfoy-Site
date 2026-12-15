@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.DTO.Concrete;
 
 namespace PortfoyIremnazKilicer.DataProvider.Abstract
 {

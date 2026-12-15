@@ -7,7 +7,7 @@ using PortfoyIremnazKilicer.Core.Abstract;
 using PortfoyIremnazKilicer.Core.Concrete;
 using PortfoyIremnazKilicer.DataProvider.Abstract;
 using PortfoyIremnazKilicer.DataProvider.Concrete.EntityFramework;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.DTO.Concrete;
 
 namespace PortfoyIremnazKilicer.Business.Concrete
 {

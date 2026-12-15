@@ -1,6 +1,6 @@
 using System;
 using FluentValidation;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.DTO.Concrete;
 
 namespace PortfoyIremnazKilicer.Business.ValidationRules
 {

@@ -1,20 +1,18 @@
 using System.Collections.Generic;
-using PortfoyIremnazKilicer.Core.Abstract;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.Core.DataAccess.Abstract;
+using PortfoyIremnazKilicer.DTO.Concrete;
 using PortfoyIremnazKilicer.Entity.Concrete;
 
 namespace PortfoyIremnazKilicer.DataProvider.Abstract
 {
     /// <summary>
     /// Proje tablosunun veri erişim sözleşmesi (derste: IProductDal).
-    /// IRepository&lt;Proje&gt;'den miras aldığı için GetAll, GetById, Add, Update, Delete
+    /// IEntityRepository&lt;Proje&gt;'den miras aldığı için GetAll, GetById, Add, Update, Delete
     /// gibi CRUD metotlarını otomatik olarak içerir; burada sadece projeye ÖZEL metotlar eklenir.
     ///
-    /// Bu interface'i iki sınıf uygular (implement eder):
-    ///   EfProjeDal      -> Entity Framework ile
-    ///   AdoNetProjeDal  -> ADO.NET (SqlCommand) ile
+    /// Bu interface'i EfProjeDal sınıfı Entity Framework ile uygular (implement eder).
     /// </summary>
-    public interface IProjeDal : IRepository<Proje>
+    public interface IProjeDal : IEntityRepository<Proje>
     {
         // Bir kategorideki projeler (derste: GetAllByCategoryId).
         List<Proje> GetAllByKategoriId(int kategoriId);

@@ -1,6 +1,6 @@
 using System;
 
-namespace PortfoyIremnazKilicer.Core.Abstract
+namespace PortfoyIremnazKilicer.Core.Entities
 {
     /// <summary>
     /// Tüm tablolarda ortak olan kolonları tek yerde toplayan soyut (abstract) sınıf.

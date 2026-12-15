@@ -1,8 +1,8 @@
 using System.Data.Entity;
-using PortfoyIremnazKilicer.DataProvider.Configurations;
+using PortfoyIremnazKilicer.DataProvider.Concrete.Configurations;
 using PortfoyIremnazKilicer.Entity.Concrete;
 
-namespace PortfoyIremnazKilicer.DataProvider.Context
+namespace PortfoyIremnazKilicer.DataProvider.Concrete.Context
 {
     /// <summary>
     /// DbContext: Entity Framework'ün SQL Server ile köprüsü.

@@ -4,21 +4,26 @@ using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
 using PortfoyIremnazKilicer.Core.Abstract;
-using PortfoyIremnazKilicer.DataProvider.Context;
+using PortfoyIremnazKilicer.Core.DataAccess.Abstract;
+using PortfoyIremnazKilicer.Core.Entities;
 
-namespace PortfoyIremnazKilicer.DataProvider.Concrete.EntityFramework
+namespace PortfoyIremnazKilicer.Core.DataAccess.Concrete.EntityFramework
 {
     /// <summary>
     /// REPOSITORY DESIGN PATTERN'in Entity Framework ile yazılmış ortak gövdesi.
     ///
     /// - abstract: Tek başına "new" yapılamaz; EfProjeDal gibi sınıflar bundan türeyip CRUD kodunu tekrar yazmaz.
     /// - DisposableBase'den miras: DISPOSE DESIGN PATTERN (DbContext'i kapatır).
-    /// - IRepository&lt;T&gt;'yi implement eder: Core'daki sözleşmenin EF ile yazılmış hali.
+    /// - IEntityRepository&lt;T&gt;'yi implement eder: sözleşmenin EF ile yazılmış hali.
+    /// - Generic iki tip alır: T = tablo sınıfı (Proje), TContext = DbContext (PortfoyContext).
+    ///   Böylece Core hiçbir projeye özel sınıfı tanımaz; her proje kendi Context'ini verir.
     /// </summary>
-    public abstract class EfEntityRepositoryBase<T> : DisposableBase, IRepository<T> where T : BaseEntity
+    public abstract class EfRepositoryBase<T, TContext> : DisposableBase, IEntityRepository<T>
+        where T : BaseEntity
+        where TContext : DbContext, new()
     {
         // protected: Alt sınıflar (EfProjeDal) özel sorgu yazabilsin. readonly: Sonradan değiştirilemez.
-        protected readonly PortfoyContext _context;
+        protected readonly TContext _context;
         protected readonly DbSet<T> _dbSet;
 
         /// <summary>
@@ -26,9 +31,9 @@ namespace PortfoyIremnazKilicer.DataProvider.Concrete.EntityFramework
         /// Burada veritabanı bağlantısını (DbContext) açıyor ve ilgili tabloyu (DbSet) seçiyoruz.
         /// protected: Sadece alt sınıflar (EfProjeDal vb.) çağırabilir.
         /// </summary>
-        protected EfEntityRepositoryBase()
+        protected EfRepositoryBase()
         {
-            _context = new PortfoyContext();
+            _context = new TContext();   // new() kısıtı sayesinde: EfProjeDal için TContext = PortfoyContext
             _dbSet = _context.Set<T>();
         }
 

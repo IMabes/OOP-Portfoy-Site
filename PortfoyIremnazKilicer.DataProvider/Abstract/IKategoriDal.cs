@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using PortfoyIremnazKilicer.Core.Abstract;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.Core.DataAccess.Abstract;
+using PortfoyIremnazKilicer.DTO.Concrete;
 using PortfoyIremnazKilicer.Entity.Concrete;
 
 namespace PortfoyIremnazKilicer.DataProvider.Abstract
 {
-    public interface IKategoriDal : IRepository<Kategori>
+    public interface IKategoriDal : IEntityRepository<Kategori>
     {
         // Her kategoriyi içindeki proje sayısıyla getirir.
         List<KategoriDTO> GetKategorilerProjeSayisiyla(bool sadeceAktifler);

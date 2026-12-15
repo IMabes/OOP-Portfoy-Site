@@ -1,6 +1,6 @@
 using System;
 
-namespace PortfoyIremnazKilicer.DTO
+namespace PortfoyIremnazKilicer.DTO.Concrete
 {
     /// <summary>
     /// Galeri kaydının ekrana giden hali.

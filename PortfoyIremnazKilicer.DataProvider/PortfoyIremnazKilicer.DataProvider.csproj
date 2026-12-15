@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    DataProvider (Veri Erişim) katmanı: Veritabanıyla konuşan TEK katman.
-    İçinde aynı sözleşmenin (IProjeDal) İKİ farklı teknolojiyle yazılmış hali var:
-      Concrete\EntityFramework  -> Entity Framework 6 (ORM)
-      Concrete\AdoNet           -> Saf ADO.NET (SqlConnection / SqlCommand)
+    DataProvider (Veri Erişim) katmanı: Veritabanıyla konuşan TEK katman. Teknoloji: Entity Framework 6.
+      Abstract\                     -> IProjeDal, IKategoriDal ... (tabloya özel sözleşmeler)
+      Concrete\Context\             -> PortfoyContext (DbContext), PortfoyInitializer (migration yerine)
+      Concrete\Configurations\      -> Fluent API tablo ayarları
+      Concrete\EntityFramework\     -> EfProjeDal, EfKategoriDal ... (Core'daki EfRepositoryBase'den türer)
     Business katmanı sadece Abstract\ klasöründeki interface'leri tanır.
   -->
   <PropertyGroup>
@@ -20,7 +21,6 @@
 
   <ItemGroup>
     <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
   </ItemGroup>
 

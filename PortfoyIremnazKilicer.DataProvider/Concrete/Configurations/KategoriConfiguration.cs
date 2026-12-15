@@ -1,7 +1,7 @@
 using System.Data.Entity.ModelConfiguration;
 using PortfoyIremnazKilicer.Entity.Concrete;
 
-namespace PortfoyIremnazKilicer.DataProvider.Configurations
+namespace PortfoyIremnazKilicer.DataProvider.Concrete.Configurations
 {
     public class KategoriConfiguration : EntityTypeConfiguration<Kategori>
     {

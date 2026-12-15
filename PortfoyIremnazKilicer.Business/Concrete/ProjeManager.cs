@@ -9,7 +9,7 @@ using PortfoyIremnazKilicer.Core.Abstract;
 using PortfoyIremnazKilicer.Core.Concrete;
 using PortfoyIremnazKilicer.DataProvider.Abstract;
 using PortfoyIremnazKilicer.DataProvider.Concrete.EntityFramework;
-using PortfoyIremnazKilicer.DTO;
+using PortfoyIremnazKilicer.DTO.Concrete;
 using PortfoyIremnazKilicer.Entity.Concrete;
 
 namespace PortfoyIremnazKilicer.Business.Concrete
@@ -29,8 +29,8 @@ namespace PortfoyIremnazKilicer.Business.Concrete
         /// <summary>
         /// UI'ın kullandığı parametresiz CONSTRUCTOR.
         /// ": this(new EfProjeDal())" -> Aşağıdaki diğer constructor'ı EfProjeDal nesnesiyle çağırır (constructor zinciri).
-        /// TEKNOLOJİ DEĞİŞİMİ TEK SATIR: new EfProjeDal() yerine new AdoNetProjeDal() yazılırsa
-        /// site Entity Framework yerine saf ADO.NET ile çalışır; başka hiçbir dosya değişmez.
+        /// Somut sınıfın (EfProjeDal) adı projede SADECE bu satırda geçer; ProjeManager'ın geri kalanı
+        /// sadece IProjeDal interface'ini tanır. Veri erişimi değişirse yalnız bu satır değişir.
         /// </summary>
         public ProjeManager() : this(new EfProjeDal())
         {
