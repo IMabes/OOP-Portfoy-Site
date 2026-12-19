@@ -17,14 +17,14 @@ namespace PortfoyIremnazKilicer.Business.ValidationRules
                 .MaximumLength(150).WithMessage("E-posta en fazla 150 karakter olabilir.");
 
             RuleFor(x => x.Unvan).MaximumLength(150).WithMessage("Unvan en fazla 150 karakter olabilir.");
-            RuleFor(x => x.KisaBio).MaximumLength(300).WithMessage("Kısa bio en fazla 300 karakter olabilir.");
+            RuleFor(x => x.KisaBio).MaximumLength(600).WithMessage("Kısa bio en fazla 600 karakter olabilir.");
             RuleFor(x => x.Detay).MaximumLength(4000).WithMessage("Detay en fazla 4000 karakter olabilir.");
             RuleFor(x => x.YeteneklerMetni).MaximumLength(2000).WithMessage("Yetenekler en fazla 2000 karakter olabilir.");
             RuleFor(x => x.DeneyimlerMetni).MaximumLength(3000).WithMessage("Deneyimler en fazla 3000 karakter olabilir.");
 
-            // Her deneyim satırı "Tarih | Pozisyon | Kurum" biçiminde olmalı (3 parça).
+            // Her deneyim satırı "Tarih | Pozisyon | Kurum" ile başlamalı; Tür ve Açıklama isteğe bağlı (3-5 parça).
             RuleFor(x => x.DeneyimlerMetni)
-                .Must(DeneyimBicimiDogruMu).WithMessage("Her deneyim satırı 'Tarih | Pozisyon | Kurum' biçiminde olmalı.")
+                .Must(DeneyimBicimiDogruMu).WithMessage("Her deneyim satırı 'Tarih | Pozisyon | Kurum | Tür | Açıklama' biçiminde olmalı (son ikisi isteğe bağlı).")
                 .When(x => !string.IsNullOrWhiteSpace(x.DeneyimlerMetni));
 
             // GNO 0.00 ile 4.00 arasında olmalı (sadece girildiyse).
@@ -47,7 +47,8 @@ namespace PortfoyIremnazKilicer.Business.ValidationRules
         {
             foreach (string satir in metin.Split('\n'))
             {
-                if (satir.Trim().Length > 0 && satir.Split('|').Length != 3)
+                int parca = satir.Split('|').Length;
+                if (satir.Trim().Length > 0 && (parca < 3 || parca > 5))
                     return false;
             }
             return true;

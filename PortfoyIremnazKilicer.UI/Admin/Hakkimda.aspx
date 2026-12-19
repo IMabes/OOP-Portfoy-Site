@@ -13,7 +13,7 @@
         <asp:TextBox ID="txtUnvan" runat="server" MaxLength="150" />
 
         <label>Kısa tanıtım (ana sayfadaki tek cümle)</label>
-        <asp:TextBox ID="txtKisaBio" runat="server" MaxLength="300" />
+        <asp:TextBox ID="txtKisaBio" runat="server" MaxLength="600" />
 
         <label>Hakkımda metni</label>
         <asp:TextBox ID="txtDetay" runat="server" TextMode="MultiLine" Rows="6" MaxLength="4000" />
@@ -30,7 +30,7 @@
         <label>Yetenekler — her satır bir grup: <code>Başlık: etiket, etiket, ...</code></label>
         <asp:TextBox ID="txtYetenekler" runat="server" TextMode="MultiLine" Rows="7" MaxLength="2000" CssClass="mono" />
 
-        <label>Deneyimler — her satır: <code>Tarih | Pozisyon | Kurum</code></label>
+        <label>Deneyimler — her satır: <code>Tarih | Pozisyon | Kurum | Tür | Açıklama</code> (son ikisi isteğe bağlı)</label>
         <asp:TextBox ID="txtDeneyimler" runat="server" TextMode="MultiLine" Rows="9" MaxLength="3000" CssClass="mono" />
 
         <div class="iki-sutun">

@@ -143,21 +143,23 @@ namespace PortfoyIremnazKilicer.Business.Concrete
             return liste;
         }
 
-        // "Tarih | Pozisyon | Kurum" -> DeneyimSatiriDTO
+        // "Tarih | Pozisyon | Kurum | Tür | Açıklama" -> DeneyimSatiriDTO (Tür ve Açıklama isteğe bağlı)
         private static List<DeneyimSatiriDTO> DeneyimleriAyristir(string metin)
         {
             List<DeneyimSatiriDTO> liste = new List<DeneyimSatiriDTO>();
             foreach (string satir in Satirlar(metin))
             {
                 string[] parca = satir.Split('|');
-                if (parca.Length != 3)
+                if (parca.Length < 3 || parca.Length > 5)
                     continue;
 
                 liste.Add(new DeneyimSatiriDTO
                 {
                     Tarih = parca[0].Trim(),
                     Pozisyon = parca[1].Trim(),
-                    Kurum = parca[2].Trim()
+                    Kurum = parca[2].Trim(),
+                    Tur = parca.Length > 3 ? parca[3].Trim() : "",
+                    Aciklama = parca.Length > 4 ? parca[4].Trim() : ""
                 });
             }
             return liste;

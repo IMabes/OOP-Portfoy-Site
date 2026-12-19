@@ -15,7 +15,7 @@ namespace PortfoyIremnazKilicer.DataProvider.Concrete.Configurations
             ToTable("Hakkimda");
             Property(x => x.AdSoyad).IsRequired().HasMaxLength(100);
             Property(x => x.Unvan).HasMaxLength(150);
-            Property(x => x.KisaBio).HasMaxLength(300);
+            Property(x => x.KisaBio).HasMaxLength(600);
             Property(x => x.Detay).HasMaxLength(4000);
             Property(x => x.Okul).HasMaxLength(150);
             Property(x => x.Bolum).HasMaxLength(150);

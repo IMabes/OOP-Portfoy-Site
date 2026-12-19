@@ -1,58 +1,61 @@
-<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="PortfoyIremnazKilicer.UI.SiteMaster" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="PortfoyIremnazKilicer.UI.SiteMaster" %>
 <%--
-    Master Page: Tüm sayfalarda ortak olan iskelet (üst menü, alt bilgi, CSS/JS).
+    Master Page: Tüm sayfalarda ortak olan iskelet (üst menü, alt bilgi, CSS/JS, arka plan efektleri).
     Sayfalar sadece ContentPlaceHolder'ın içini doldurur; tekrar eden HTML tek yerde kalır.
+    Tasarım www.iremnazkilicer.com ile aynıdır; veriler Site.Master.cs'te Business'tan gelir.
 --%>
 <!DOCTYPE html>
 <html lang="tr">
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="İremnaz Kılıçer - Siber güvenlik, IoT ve yazılım projeleri portfolyosu" />
+    <meta name="description" content="İremnaz Kılıçer - Siber Güvenlik, Yapay Zeka ve IoT portfolyosu" />
     <title></title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-    <link href="~/Content/site.css" rel="stylesheet" runat="server" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Exo+2:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <%-- ?v=4: Dosya değişince tarayıcı eski CSS'i önbellekten göstermesin diye sürüm numarası. --%>
+    <link href="<%: ResolveUrl("~/Content/site.css") %>?v=4" rel="stylesheet" />
     <asp:ContentPlaceHolder ID="head" runat="server" />
 </head>
 <body>
     <form id="form1" runat="server">
 
-        <header class="ust-menu">
-            <div class="kapsayici ust-menu-ic">
-                <a class="logo" href="#ana-sayfa">
-                    <span class="logo-isaret">&gt;_</span>
-                    <asp:Literal ID="ltlLogoAd" runat="server" Mode="Encode" />
-                </a>
-                <button type="button" class="menu-dugme" id="menuDugme" aria-label="Menüyü aç">&#9776;</button>
-                <nav class="menu" id="menu">
-                    <a href="#hakkimda">Hakkımda</a>
-                    <a href="#yetenekler">Yetenekler</a>
-                    <a href="#projeler">Projeler</a>
-                    <a href="#deneyim">Deneyim</a>
-                    <a href="#galeri">Galeri</a>
-                    <a href="#iletisim" class="menu-vurgu">Bana Yaz</a>
-                </nav>
+        <%-- Arka plan katmanları: ızgara, ışık halesi, gren --%>
+        <div class="bg-grid" aria-hidden="true"></div>
+        <div class="bg-radial" aria-hidden="true"></div>
+        <div class="bg-noise" aria-hidden="true"></div>
+
+        <nav id="navbar">
+            <a href="Default.aspx" class="nav-logo"><asp:Literal ID="ltlLogoAd" runat="server" Mode="Encode" /><span>.dev</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Default.aspx">Anasayfa</a></li>
+                <li><a href="Hakkimda.aspx">Hakkımda</a></li>
+                <li><a href="Yetenekler.aspx">Yetenekler</a></li>
+                <li><a href="Projeler.aspx">Projeler</a></li>
+                <li><a href="Deneyim.aspx">Deneyim</a></li>
+                <li><a href="Belgeler.aspx">Belgeler</a></li>
+                <li><a href="Iletisim.aspx">İletişim</a></li>
+            </ul>
+            <a href="Iletisim.aspx" class="nav-cta">İletişime Geç</a>
+            <div class="hamburger" id="hamburger" aria-label="Menüyü aç">
+                <span></span><span></span><span></span>
             </div>
-        </header>
+        </nav>
 
         <main>
             <asp:ContentPlaceHolder ID="MainContent" runat="server" />
         </main>
 
-        <footer class="alt-bilgi">
-            <div class="kapsayici alt-bilgi-ic">
-                <p>&copy; <asp:Literal ID="ltlYil" runat="server" /> <asp:Literal ID="ltlAltAd" runat="server" Mode="Encode" /></p>
-                <div class="sosyal">
-                    <asp:HyperLink ID="hlGithub" runat="server" Target="_blank" rel="noopener noreferrer">GitHub</asp:HyperLink>
-                    <asp:HyperLink ID="hlLinkedin" runat="server" Target="_blank" rel="noopener noreferrer">LinkedIn</asp:HyperLink>
-                    <asp:HyperLink ID="hlInstagram" runat="server" Target="_blank" rel="noopener noreferrer">Instagram</asp:HyperLink>
-                    <asp:HyperLink ID="hlTryHackMe" runat="server" Target="_blank" rel="noopener noreferrer">TryHackMe</asp:HyperLink>
+        <footer>
+            <div class="container">
+                <div class="footer-inner">
+                    &copy; <asp:Literal ID="ltlYil" runat="server" /> <span><asp:Literal ID="ltlAltAd" runat="server" Mode="Encode" /></span>
+                    — Hassasiyet ve Amaçla İnşa Edildi. Tüm haklar saklıdır.
                 </div>
             </div>
         </footer>
     </form>
 
-    <script src="<%: ResolveUrl("~/Scripts/site.js") %>"></script>
+    <script src="<%: ResolveUrl("~/Scripts/site.js") %>?v=4"></script>
 </body>
 </html>

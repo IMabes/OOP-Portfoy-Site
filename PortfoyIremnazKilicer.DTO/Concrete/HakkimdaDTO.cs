@@ -67,6 +67,8 @@ namespace PortfoyIremnazKilicer.DTO.Concrete
         public string Tarih { get; set; }
         public string Pozisyon { get; set; }
         public string Kurum { get; set; }
+        public string Tur { get; set; }
+        public string Aciklama { get; set; }
 
         public bool DevamEdiyorMu
         {

@@ -30,49 +30,57 @@ namespace PortfoyIremnazKilicer.DataProvider.Concrete.Context
             context.Hakkimda.Add(new Hakkimda
             {
                 AdSoyad = "İremnaz Kılıçer",
-                Unvan = "Bilgisayar Programcılığı Öğrencisi | Siber Güvenlik",
-                KisaBio = "Siber güvenlik ve ağ güvenliği alanında kendini geliştiren, bu alanda staj arayan bir öğrenciyim.",
-                Detay = "Manisa Celal Bayar Üniversitesi Bilgisayar Programcılığı 2. sınıf öğrencisiyim. "
-                      + "Ağ temelleri, Linux, log analizi ve SOC alarm analizi üzerine çalışıyorum. "
-                      + "CTF ve OSINT ile pratik yapıyor, Python ile güvenlik araçları geliştiriyorum. "
-                      + "XRLab siber güvenlik ekibinde ARİA projesinin ağ ve cihaz güvenliğinden sorumluyum: "
-                      + "MQTT over TLS, cihaz sertifikaları ve onaylanan işlemlerin denetim kayıtları.",
+                Unvan = "XRLab Siber Güvenlik Ekibi Üyesi",
+                KisaBio = "Siber güvenlik odaklı bir geliştiriciyim ve MCBÜ XRLab Siber Güvenlik Ekibi'nde yer alıyorum. "
+                        + "CTF, OSINT ve log analizi üzerine çalışıyor; IoT ve yapay zekâ ile geliştirdiğim sistemlerin güvenliğini "
+                        + "temelden sağlamayı, bağlı cihaz ekosistemlerini anlamayı ve yapay zekâ modellerini gerçek dünya problemlerine "
+                        + "uygulamayı hedefliyorum. Her gün daha fazlasını öğrenmek ve geleceğin teknolojilerini inşa etmek benim için en büyük motivasyon.",
+
+                // Paragraflar boş satırla ayrılır. "⛨ " ile başlayan paragraf vurgulu kutu,
+                // "#" ile başlayan satır etiket listesi olarak gösterilir (UI biçimlendirir).
+                Detay = string.Join("\n\n", new[]
+                {
+                    "Manisa Celal Bayar Üniversitesi Bilgisayar Programcılığı 2. sınıf öğrencisiyim. Odak alanım siber güvenlik ve ağ güvenliği: ağ temelleri, Linux, log analizi ve SOC alarm analizi üzerine çalışıyor; CTF ve OSINT ile pratik yapıyor, Python ile güvenlik araçları yazıyorum.",
+                    "MCBÜ XRLab'de siber güvenlik ekibinde yer alıyorum. Dönem projemiz ARİA'da ağ ve cihaz güvenliğinden sorumluyum: verinin MQTT üzerinden TLS ile şifreli ve yalnızca yetkili cihazlar arasında taşınması, cihaz sertifikaları ve onaylanan aksiyonların kayıt altına alınması benim alanımda.",
+                    "⛨ Bir sistemin güvenliğinin, verinin ağda nasıl taşındığıyla başladığına inanıyorum. Trafiği ve logları okumayı, şüpheli davranışı erken yakalamayı ve güvenliği sonradan eklenen bir özellik değil, ağın ilk katmanı olarak kurmayı hedefliyorum.",
+                    "TryHackMe'de global ilk %8'deyim (52 oda, 11 rozet); Hack The Box'ta seviye 5'teyim ve Hack The Boo 2025 CTF'ine katıldım. Türkiye Siber Vatan Programı 2026 dönemi CTF seçme sınavında 6350 puanla İzmir'de 57. oldum; şu anda Siber Vatan 2027 programında Manisa'dan aday öğrenciyim.",
+                    "Cassandra Siber Güvenlik Topluluğu'nda üye olarak başlayıp kurucu ortak olarak devam ettim. Şu anda siber güvenlik alanında staj fırsatı arıyorum.",
+                    "#CTF, OSINT, Log Analizi, SOC Alarm Analizi, Ağ Temelleri, Ağ Güvenliği, MQTT / TLS, Linux, Python"
+                }),
                 Okul = "Manisa Celal Bayar Üniversitesi",
-                Bolum = "Bilgisayar Programcılığı (Ön Lisans)",
+                Bolum = "Bilgisayar Programcılığı (Önlisans)",
                 Sinif = "2. Sınıf",
                 Gno = 3.45m,
-                Sehir = "İzmir",
+                Sehir = "İzmir, Türkiye",
                 Email = "iremnazkilicer.dev@gmail.com",
-                FotografYolu = "/Content/img/profil.jpg",
+                FotografYolu = "/Content/img/profil.png",
 
                 // Her satır bir yetenek grubu: "Başlık: etiket, etiket, ..."
                 Yetenekler = string.Join("\n", new[]
                 {
-                    "Güvenlik: CTF, OSINT, Log Analizi, SOC Alarm Analizi, IDS, Web Güvenliği, Dijital Adli Bilişim (Temel), 2FA, API Key ve Rate Limiting",
-                    "Ağ ve Sistemler: TCP/IP, HTTP, Linux, Docker, MQTT/TLS, Cihaz Sertifikaları, Git",
-                    "Programlama: Python, C++, C#, JavaScript, PHP, Solidity, Node.js, FastAPI, Flask, .NET WinForms, SQL",
-                    "IoT: ESP32, ESP32-CAM, RFID MFRC522, OTA, FreeRTOS",
-                    "Yapay Zeka: LLM/VLM Entegrasyonu, Ollama, RAG, DeepFace, Bilgisayarlı Görü",
-                    "3D ve XR: Blender, Unity, Heykel Modelleme"
+                    "Siber Güvenlik: CTF, OSINT, Log Analizi, SOC Alarm Analizi, Saldırı Tespiti (IDS), Web Güvenliği, Adli Bilişim Temelleri, İki Faktörlü Doğrulama, API Anahtarı & Rate Limiting",
+                    "Ağ & Sistem: Ağ Temelleri, TCP/IP, HTTP & Web İstekleri, Kablolama & Fiber Optik, Linux, Docker, MQTT / TLS, Cihaz Sertifikaları, Git",
+                    "Programlama & Web: Python, C++, C#, JavaScript, PHP, Solidity, Node.js, FastAPI, Flask, .NET · WinForms, HTML, CSS, SQL, MySQL, SQLite",
+                    "IoT & Gömülü Sistemler: ESP32, ESP32-CAM, RFID (MFRC522), Sensör Entegrasyonu, OTA Güncelleme, FreeRTOS",
+                    "Yapay Zekâ: LLM / VLM Entegrasyonu, Yerel LLM (Ollama), RAG, Yüz Tanıma (DeepFace), Bilgisayarlı Görü",
+                    "3D Tasarım & XR: Blender, Unity, 3D Heykel Modelleme"
                 }),
 
-                // Her satır bir deneyim: "Tarih | Pozisyon | Kurum"
-                // NOT: Sitede sadece yıl yazan kayıtlarda yıl kullanıldı.
+                // Her satır bir deneyim: "Tarih | Pozisyon | Kurum | Tür | Açıklama" (son ikisi isteğe bağlı)
                 Deneyimler = string.Join("\n", new[]
                 {
-                    "Kas 2026 - Devam ediyor | Aday Öğrenci | Türkiye Siber Vatan Programı 2027 (Manisa)",
-                    "Tem 2026 - Devam ediyor | 3D Sanatçı (heykel modelleme) | AIGAI VR Projesi",
-                    "2026 - Devam ediyor | Bağımsız IoT ve Yapay Zeka Araştırmacısı | Bireysel",
-                    "Eki 2025 - Devam ediyor | Siber Güvenlik Ekip Üyesi (ARİA) | MCBÜ XRLab",
-                    "Eyl 2026 | Stand Görevlisi | 95. İzmir Enternasyonal Fuarı",
-                    "Nis 2026 | Atölye Eğitmeni | XRLab Community Talks",
-                    "Nis 2026 | Gönüllü | İnci Vakfı #BirlikteMümkün",
-                    "2025 | Kurucu Ortak | Cassandra Siber Güvenlik Topluluğu"
+                    "2026 Kasım — Devam ediyor | Aday Öğrenci | Türkiye Siber Vatan Programı 2027 · Manisa (Zafer Kalkınma Ajansı) | Siber Güvenlik Eğitim Programı | 18.10.2026'daki başvurum kabul edildi ve 05.11.2026'da programa Manisa'dan aday öğrenci olarak kaydoldum. Siber Vatan Koordinatörlüğü'nün yürüttüğü 2027 Programı Atölye Eğitimi'ne (çevrim içi, 12.11.2026 – 31.01.2027) devam ediyorum.",
+                    "2025 Ekim — Devam ediyor | Siber Güvenlik Ekibi Üyesi | Manisa CBÜ — XRLab (Genişletilmiş Gerçeklik Laboratuvarı) | Araştırma Laboratuvarı | XRLab'in siber güvenlik ekibinde CTF, OSINT, log analizi ve SOC alarm analizi üzerine çalışıyorum. ARİA fabrika asistanı projesinde IoT ve güvenlik katmanından sorumluyum; Community Talks atölyelerinde kolaylaştırıcı ve katılımcı olarak yer alıyorum.",
+                    "2026 Temmuz — Devam ediyor | 3D Artist | AIGAI VR · MCBÜ XRLab & Aigai Kazı Başkanlığı | ESC30 Hibeli Proje | Aigai Antik Kenti'ni Unity ve Blender ile sanal gerçeklikte canlandıran projede heykel modellemesi yapıyorum. 2,70 m'lik Hestia heykelini ve 6 hayırsever onurlandırma heykelini modelledim.",
+                    "2026 | Stant Görevlisi | 95. İzmir Enternasyonel Fuarı · XRLab adına | Görevli | Sürdürülebilirlik ve Kent Stratejileri Şube Müdürlüğü standında XRLab adına görev aldım.",
+                    "21 Nisan 2026 | Atölye Kolaylaştırıcısı | XRLab Community Talks — Etik Hackerlik: Adli Bilişim ve Siber Güvenlik | Topluluk | Siber güvenliğin ve adli bilişimin temelleri ile kişisel siber güvenlik konularını kapsayan atölyede kolaylaştırıcı olarak görev aldım.",
+                    "16 Nisan 2026 | Gönüllü — XRLab Deneyim Alanı | İnci Vakfı · Hem İşte Hem Eğitimde #BirlikteMümkün | Gönüllülük | #BirlikteMümkün etkinliğinde XRLab Deneyim Alanı'nda gönüllü olarak görev aldım.",
+                    "2026 — Devam ediyor | IoT & Yapay Zeka Araştırmacısı | Bağımsız Araştırma & Geliştirme | Kişisel Ar-Ge | Nesnelerin İnterneti ve yapay zekâ kesişiminde bağlı sistemlerin güvenliği üzerine kişisel projeler geliştiriyorum: SecureRoom AI, mini IDS ve yerel LLM sohbet asistanı bunlardan bazıları."
                 }),
 
                 GithubUrl = "https://github.com/IMabes",
-                LinkedinUrl = "https://www.linkedin.com/in/iremnaz-kilicer",
-                InstagramUrl = "https://www.instagram.com/irembytes",
+                LinkedinUrl = "https://linkedin.com/in/iremnaz-kilicer",
+                InstagramUrl = "https://www.instagram.com/irembytes/",
                 TryHackMeUrl = "https://tryhackme.com/p/iremnazkilicer"
             });
         }
@@ -87,79 +95,78 @@ namespace PortfoyIremnazKilicer.DataProvider.Concrete.Context
             Kategori blockchain = new Kategori { Ad = "Blockchain", SiraNo = 6 };
 
             // Projeyi eklerken Kategori nesnesini veriyoruz; EF hem kategoriyi ekler
-            // hem de KategoriId foreign key'ini kendisi doldurur.
+            // hem de KategoriId foreign key'ini kendisi doldurur. Rol: kartın altındaki not.
             context.Projeler.AddRange(new List<Proje>
             {
-                new Proje { SiraNo = 1, Kategori = iot, Baslik = "ARİA",
-                    Aciklama = "Fabrikalar için Türkçe konuşan asistan. 3 kişilik ekipte IoT ve güvenlik tarafını üstleniyorum.",
-                    Teknolojiler = "MQTT/TLS, ESP32, FastAPI, TimescaleDB, Docker, LLM/VLM", Rol = "IoT ve Güvenlik", Durum = "Devam ediyor" },
-                new Proje { SiraNo = 2, Kategori = iot, Baslik = "SecureRoom AI",
-                    Aciklama = "RFID kart ve yüz doğrulaması ile çalışan geçiş kontrol sistemi.",
-                    Teknolojiler = "ESP32, MFRC522, Flask, SQLite, DeepFace", Rol = "Geliştirici", Durum = "Tamamlandı",
+                new Proje { SiraNo = 1, Kategori = iot, Baslik = "ARİA — Türkçe Konuşan Fabrika Asistanı",
+                    Aciklama = "Üretim müdürünün \"Bu hafta Hat 2'de verim neden düştü?\" gibi bir soruyu Türkçe sorup grafik ve görsel kanıtla cevap alabildiği fabrika asistanı. Titreşim, kamera, enerji ve güvenlik verisi tek bir zaman serisi veritabanında toplanır; gerekirse kamera görüntüsü bir görüntü modeline (VLM) inceletilir. Riskli durumda aksiyon önerir ama insan onayı olmadan hiçbir makineyi çalıştırmaz.\n\nRolüm: IoT ve siber güvenlik — ESP32 sensör yazılımı, MQTT üzerinden TLS ile şifreli ve yalnızca yetkili cihazlar arası veri taşıma, cihaz sertifikaları ve onaylanan aksiyonların denetim kaydı.",
+                    Teknolojiler = "MQTT/TLS, Cihaz Sertifikaları, ESP32, FastAPI, TimescaleDB, Docker, LLM · VLM", Rol = "Dönem projesi · 3 kişilik ekip", Durum = "Devam ediyor" },
+                new Proje { SiraNo = 2, Kategori = iot, Baslik = "SecureRoom AI — RFID ve Yüz Doğrulamalı Geçiş Kontrolü",
+                    Aciklama = "ESP32 ve MFRC522 ile okunan kart UID'si Wi-Fi üzerinden Flask API'ye gönderilir; ESP32-CAM ile çekilen fotoğraf kayıtlı yüzle (DeepFace · ArcFace) karşılaştırılır. Kart doğru olsa bile yüz uyuşmazsa giriş \"şüpheli\" olarak reddedilir. Tüm denemeler SQLite'a loglanır, kartlar ve kayıtlar web tabanlı yönetim panelinden yönetilir.",
+                    Teknolojiler = "IoT Güvenliği, 2 Faktörlü Doğrulama, ESP32, Flask, SQLite, Yüz Tanıma", Durum = "Tamamlandı",
                     Link = "https://github.com/IMabes/rfid-personel-takip-sistemi" },
                 new Proje { SiraNo = 3, Kategori = guvenlik, Baslik = "Web Log Analyzer & Mini IDS",
-                    Aciklama = "Web sunucusu loglarından SQLi, XSS, dizin gezinme ve brute force saldırılarını tespit eden Python aracı.",
-                    Teknolojiler = "Python", Rol = "Geliştirici", Durum = "Tamamlandı",
+                    Aciklama = "Apache/Nginx access loglarını satır satır ayrıştırıp SQL Injection, XSS, Directory Traversal ve Brute Force saldırılarını tespit eden komut satırı aracı. İmza tabanlı tespit ve kayan pencere yöntemi kullanır; sonuçları terminale ve zaman damgalı JSON rapora yazar. Yalnızca Python standart kütüphanesiyle yazıldı.",
+                    Teknolojiler = "Saldırı Tespiti, Log Analizi, Python, JSON Raporlama", Durum = "Tamamlandı",
                     Link = "https://github.com/IMabes/Web-Log-Analyzer---Mini-IDS" },
-                new Proje { SiraNo = 4, Kategori = guvenlik, Baslik = "Hoacking",
-                    Aciklama = "Quiz ve yönetim paneli içeren siber güvenlik eğitim platformu.",
-                    Teknolojiler = "Node.js, Express, MySQL, Helmet, Rate Limiting", Rol = "Geliştirici", Durum = "Tamamlandı",
+                new Proje { SiraNo = 4, Kategori = guvenlik, Baslik = "Hoacking — Siber Güvenlik Eğitim Platformu",
+                    Aciklama = "Kullanıcıların siber güvenlik bilgisini konu bazlı testlerle ölçtüğü web platformu. Kayıt/giriş, kurs ve modül sayfaları, quiz sistemi, blog, profil ve yönetici paneli içerir. API, güvenlik başlıkları (Helmet) ve istek sınırlama (rate limiting) ile korunur.",
+                    Teknolojiler = "Web Güvenliği, Node.js · Express, MySQL, Helmet · Rate Limit", Durum = "Tamamlandı",
                     Link = "https://github.com/IMabes/Hoacking" },
-                new Proje { SiraNo = 5, Kategori = yazilim, Baslik = "PotLife",
-                    Aciklama = "Boya karışım kayıtları ve pot-life (kullanım ömrü) takibi için masaüstü uygulaması. DataWitches ekibi.",
-                    Teknolojiler = "C#, .NET Framework 4.8, WinForms, SQLite", Rol = "Ekip Üyesi", Durum = "Devam ediyor" },
-                new Proje { SiraNo = 6, Kategori = xr, Baslik = "Aigai VR",
-                    Aciklama = "Antik kentin sanal gerçeklikte yeniden canlandırılması. Heykellerin modellemesini yaptım.",
-                    Teknolojiler = "Unity, Blender", Rol = "3D Sanatçı", Durum = "Devam ediyor",
-                    Link = "https://www.instagram.com/aigaivrprojesi" },
-                new Proje { SiraNo = 7, Kategori = yz, Baslik = "Local AI Chat",
-                    Aciklama = "Ollama ve mini-RAG kullanan, internetsiz çalışan Türkçe sohbet uygulaması.",
-                    Teknolojiler = "FastAPI, Ollama, RAG", Rol = "Geliştirici", Durum = "Tamamlandı",
+                new Proje { SiraNo = 5, Kategori = yazilim, Baslik = "PotLife — Boyahane Karışım ve Pot Ömrü Takibi",
+                    Aciklama = "Boyahanelerde kâğıt kalemle ya da hatalı Excel tablolarıyla tutulan iki bileşenli boya/vernik karışım kayıtlarını dijitale taşıyan masaüstü uygulaması. Reçete ve bileşen oranlarını tanımlar, tartımda tolerans dışı sapmaları yakalar, her karışımın kalan pot ömrünü hesaplar; tüketim ve imha miktarlarını raporlayıp grafiğe döker. Kayıtlar silinmez, hatalar ters kayıtla düzeltilir; kullanıcılar rollerine göre yetkilendirilir.",
+                    Teknolojiler = "C#, .NET Framework 4.8, Windows Forms, SQLite, Rol Tabanlı Yetki, Değiştirilemez Kayıt", Rol = "Ders projesi · DataWitches ekibi", Durum = "Devam ediyor" },
+                new Proje { SiraNo = 6, Kategori = xr, Baslik = "Aigai VR — Antik Kenti Sanal Gerçeklikte Canlandırma",
+                    Aciklama = "Aigai Antik Kenti'ni Unity ve Blender ile sanal gerçeklikte yeniden canlandıran projede heykel modellemesi yapıyorum. Meclis binasının (bouleuterion) Helenistik dönemden kalan 2,70 m'lik Hestia heykelini ve 6 hayırsever onurlandırma heykelini modelledim.",
+                    Teknolojiler = "Sanal Gerçeklik, 3D Modelleme, Blender, Unity", Durum = "Devam ediyor",
+                    Link = "https://www.instagram.com/aigaivrprojesi/" },
+                new Proje { SiraNo = 7, Kategori = yz, Baslik = "Local AI Chat — Tamamen Yerel Sohbet Asistanı",
+                    Aciklama = "Bulut API'si olmadan Ollama üzerinden yerel bir dil modeli çalıştıran Türkçe sohbet uygulaması. Yanıtlar akış (streaming) olarak gelir; geçmiş mesajlar embedding'e dönüştürülüp kosinüs benzerliğiyle geri çağrılır (mini-RAG). Veri cihazdan çıkmaz.",
+                    Teknolojiler = "Yerel LLM, RAG, FastAPI, Ollama, Gizlilik", Durum = "Tamamlandı",
                     Link = "https://github.com/IMabes/Local-Ai-Chat" },
                 new Proje { SiraNo = 8, Kategori = iot, Baslik = "ESP32 Cookbook",
-                    Aciklama = "Wi-Fi, MQTT, OTA ve FreeRTOS konularını kapsayan ESP32 kod örnekleri koleksiyonu.",
-                    Teknolojiler = "ESP32, MQTT, OTA, FreeRTOS", Rol = "Geliştirici", Durum = "Tamamlandı",
+                    Aciklama = "ESP32 modüllerini konu bazlı klasörlerde toplayan kod koleksiyonu: Wi-Fi bağlantısı, MQTT ile mesajlaşma, OTA (kablosuz) firmware güncelleme ve FreeRTOS ile çoklu görev örnekleri.",
+                    Teknolojiler = "ESP32, C++, MQTT, OTA, FreeRTOS", Durum = "Tamamlandı",
                     Link = "https://github.com/IMabes/esp32_cookbook" },
-                new Proje { SiraNo = 9, Kategori = yz, Baslik = "Yapay Zeka ve Bilgisayarlı Görü Çalışmaları",
-                    Aciklama = "Levenshtein, kosinüs benzerliği ve bulanık mantık gibi algoritmaların yeniden yazılmış örnekleri.",
-                    Teknolojiler = "Python, NumPy", Rol = "Geliştirici", Durum = "Tamamlandı",
+                new Proje { SiraNo = 9, Kategori = yz, Baslik = "Yapay Zekâ ve Bilgisayarlı Görü Çalışmaları",
+                    Aciklama = "\"Projelerle Yapay Zekâ ve Bilgisayarlı Görü\" kitabındaki uygulamaları okunabilirliği ve performansı iyileştirerek yeniden yazdığım arşiv: Levenshtein, kosinüs ve renk benzerliği algoritmaları, doküman karşılaştırma ve bulanık mantıkla karar verme.",
+                    Teknolojiler = "Python, Benzerlik Algoritmaları, Bulanık Mantık, NumPy", Durum = "Tamamlandı",
                     Link = "https://github.com/IMabes/YapayZekaveBilgisayarliGoru" },
-                new Proje { SiraNo = 10, Kategori = blockchain, Baslik = "Solidity Akıllı Sözleşme Alıştırmaları",
-                    Aciklama = "OpenZeppelin ile ERC20 token ve escrow (emanet) sözleşmeleri.",
-                    Teknolojiler = "Solidity, OpenZeppelin", Rol = "Geliştirici", Durum = "Tamamlandı",
+                new Proje { SiraNo = 10, Kategori = blockchain, Baslik = "Solidity Akıllı Kontrat Çalışmaları",
+                    Aciklama = "Ethereum akıllı kontrat alıştırmaları ve mini projeler: ERC20 token ve cüzdanı, aşamalı ödeme akışlı escrow kontratları, freelance iş escrow'u ve harçlık bankası kontratı. OpenZeppelin kütüphanesi kullanıldı.",
+                    Teknolojiler = "Solidity, Ethereum, ERC20, OpenZeppelin, Akıllı Kontrat", Durum = "Tamamlandı",
                     Link = "https://github.com/IMabes/Solidity-Learning" },
                 new Proje { SiraNo = 11, Kategori = yazilim, Baslik = "Akıllı Üretim ve İş Takip Sistemi",
-                    Aciklama = "Küçük üreticiler için iş emri ve üretim takibi yapan web uygulaması.",
-                    Teknolojiler = "PHP, SQL", Rol = "Geliştirici", Durum = "Tamamlandı",
+                    Aciklama = "KOBİ'ler için iş emri, sipariş, müşteri ve üretim takibi yapan web uygulaması. Kullanıcı yönetimi, raporlama, iş emri yazdırma ve bildirim modülleri içerir.",
+                    Teknolojiler = "PHP, Veritabanı, Web Uygulaması, Raporlama", Durum = "Tamamlandı",
                     Link = "https://github.com/IMabes/AkilliUretimVeIsTakipEmri" },
-                new Proje { SiraNo = 12, Kategori = yazilim, Baslik = "MirrorStudio",
-                    Aciklama = "2024 yılında hazırlanan kurumsal web sitesi.",
-                    Teknolojiler = "HTML, CSS, JavaScript", Rol = "Geliştirici", Durum = "Tamamlandı",
+                new Proje { SiraNo = 12, Kategori = yazilim, Baslik = "MirrorStudio — Kurumsal Tanıtım Sitesi",
+                    Aciklama = "2024'te geliştirdiğim çok sayfalı kurumsal web sitesi: ana sayfa, hakkımızda, projeler, çözüm ortakları ve iletişim sayfaları.",
+                    Teknolojiler = "HTML, CSS, JavaScript", Durum = "Tamamlandı",
                     Link = "https://github.com/IMabes/MirrorStudio" }
             });
         }
 
         private void GaleriEkle(PortfoyContext context)
         {
-            // Sertifikalar galeri kaydı olarak tutulur. Görselleri yönetim panelinden yüklenebilir.
-            // NOT: Sitede sadece ay/yıl ya da sadece yıl olan kayıtlarda gün olarak 1 kullanıldı.
-            Func<string, string, string, DateTime, int, Galeri> sertifika = (baslik, kurum, aciklama, tarih, sira) =>
-                new Galeri { Tur = "Sertifika", Baslik = baslik, Aciklama = string.IsNullOrEmpty(kurum) ? aciklama : kurum + (aciklama == null ? "" : " — " + aciklama), Tarih = tarih, SiraNo = sira };
+            // Belgeler (sertifika ve etkinlikler) galeri kaydı olarak tutulur. Tur: kartın üstündeki etiket.
+            Func<string, string, string, DateTime, int, Galeri> belge = (baslik, tur, aciklama, tarih, sira) =>
+                new Galeri { Tur = tur, Baslik = baslik, Aciklama = aciklama, Tarih = tarih, SiraNo = sira };
 
             context.Galeri.AddRange(new List<Galeri>
             {
-                sertifika("Siber Vatan 2026 CTF Seçme Sınavı", "Siber Vatan", "6350 puan, İzmir 57.lik.", new DateTime(2025, 12, 1), 1),
-                sertifika("TryHackMe", "TryHackMe", "Dünyada ilk %8, 52 oda, 11 rozet.", new DateTime(2026, 12, 1), 2),
-                sertifika("Hack The Box", "Hack The Box", "Seviye 5, 4 Academy modülü.", new DateTime(2026, 12, 1), 3),
-                sertifika("Hack The Boo 2025 CTF", "Hack The Box", "Katılım.", new DateTime(2025, 10, 1), 4),
-                sertifika("Ağ Temelleri Atölyesi Sertifikası", null, null, new DateTime(2026, 10, 1), 5),
-                sertifika("NoSQL Veritabanları Atölyesi Sertifikası", null, null, new DateTime(2026, 5, 1), 6),
-                sertifika("OTGET Game Jam 3", "Ekinoks Takımı", "Dünya ve karakter çizimleri.", new DateTime(2026, 4, 1), 7),
-                sertifika("Gönüllülük Sertifikası", "İnci Vakfı", null, new DateTime(2026, 4, 1), 8),
-                sertifika("TÜBİTAK 4006 Bilim Fuarı", "TÜBİTAK", "2024 ve 2025'te öğrenci gönüllüsü.", new DateTime(2025, 5, 1), 9),
-                sertifika("RoboKod Robotik Sergisi", null, null, new DateTime(2024, 6, 1), 10),
-                sertifika("Mağara Jam 2023", null, "5 kişilik takım.", new DateTime(2023, 1, 1), 11),
-                sertifika("İngilizce B2 Sertifikası", null, null, new DateTime(2023, 8, 1), 12)
+                belge("Ağ Sistemlerinin Temelleri (Cat5, Fiber Optik ve Bağlantılı Sistemler)", "Atölye", "MCBÜ XRLab Community Talks 2026 · Katılım belgesi", new DateTime(2026, 10, 13), 1),
+                belge("NoSQL Veritabanı Çözümleri", "Atölye", "MCBÜ XRLab Community Talks 2026 · Katılım belgesi", new DateTime(2026, 5, 5), 2),
+                belge("OTGET Game Jam 3 — Takım Ekinoks", "Yarışma", "MCBÜ Oyun Tasarımı ve Geliştiricileri Topluluğu · XRLab ev sahipliğinde, ÜNİDES destekli. Oyunun dünya ve karakter çizimlerini yaptım.", new DateTime(2026, 4, 24), 3),
+                belge("İnci Vakfı #BirlikteMümkün — Teşekkür Belgesi", "Gönüllülük", "Hem İşte Hem Eğitimde programı · XRLab Deneyim Alanı'nda gönüllü katkı", new DateTime(2026, 4, 16), 4),
+                belge("Türkiye Siber Vatan Programı — CTF Seçme Sınavı", "CTF Sınavı", "2026 dönemi seçme sınavı · 6350 puan, İzmir'de 57.", new DateTime(2025, 12, 25), 5),
+                belge("Hack The Boo 2025", "CTF", "Hack The Box CTF yarışması · Katılım sertifikası", new DateTime(2025, 10, 24), 6),
+                belge("TryHackMe — Global İlk %8", "Platform", "Seviye 8 · 6.014 puan · 52 oda · 11 rozet · Silver League · En uzun seri 21 gün · CyberSecurity101 %74", new DateTime(2026, 12, 1), 7),
+                belge("Hack The Box — Seviye 5", "Platform", "4 HTB Academy modülü (Introduction to Academy, Web Requests, Introduction to Web Applications dahil)", new DateTime(2026, 12, 1), 8),
+                belge("RoboKod", "Sergi", "Takım arkadaşımla geliştirdiğimiz robotik projeyi sergiledik.", new DateTime(2024, 6, 6), 9),
+                belge("TÜBİTAK 4006 Bilim Fuarı — Görevli Öğrenci", "Bilim Fuarı", "07.05.2024 (Belge no: H23B293) ve 21.05.2025 (Belge no: J24B023)", new DateTime(2025, 5, 21), 10),
+                belge("Mağara Jam 2023", "Game Jam", "Okulumuz adına 5 kişilik bir ekip kurarak 48 saatte sıfırdan oyun geliştirme maratonuna katıldım.", new DateTime(2023, 11, 16), 11),
+                belge("İngilizce B2 Seviye Sertifikası", "Dil", "İngiliz Kültür Yabancı Dil Kursu · CEFR B2", new DateTime(2023, 8, 1), 12)
             });
         }
 

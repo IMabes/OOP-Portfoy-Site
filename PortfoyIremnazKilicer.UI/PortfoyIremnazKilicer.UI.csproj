@@ -72,6 +72,12 @@
     <Content Include="Web.config" />
     <Content Include="Site.Master" />
     <Content Include="Default.aspx" />
+    <Content Include="Hakkimda.aspx" />
+    <Content Include="Yetenekler.aspx" />
+    <Content Include="Projeler.aspx" />
+    <Content Include="Deneyim.aspx" />
+    <Content Include="Belgeler.aspx" />
+    <Content Include="Iletisim.aspx" />
     <Content Include="Hata.aspx" />
     <Content Include="Content\site.css" />
     <Content Include="Scripts\site.js" />
